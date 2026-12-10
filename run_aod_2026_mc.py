@@ -4,6 +4,7 @@
 #   Flat    Run3Winter26Reco FlatPU0to120, main MC, reweighted to 2026BD mu
 #   Nominal Run3Winter26Reco nominal PU, closure with Winter26 QCD
 #   LowPU   RunIII2026LowPUSummer26DR, compared with 2026C
+#   QCDNoPU Run3Winter26Reco QCD PT-15to7000 flat NoPU, jet library for the PUPPI jet injection study
 #
 # Local test:
 #   cmsRun run_aod_2026_mc.py sample=Flat maxEvents=10 inputFiles=file:test.root
@@ -17,7 +18,7 @@ from FWCore.ParameterSet.VarParsing import VarParsing
 options = VarParsing('analysis')
 options.register('sample', 'Flat',
     VarParsing.multiplicity.singleton, VarParsing.varType.string,
-    'MC sample: Flat, Nominal, LowPU')
+    'MC sample: Flat, Nominal, LowPU, QCDNoPU')
 options.register('globalTag', '',
     VarParsing.multiplicity.singleton, VarParsing.varType.string,
     'Override the MC global tag, empty means the GT from the dataset name')
@@ -40,11 +41,14 @@ gt_map = {
     'Flat':    '150X_mcRun3_2026_realistic_v5',
     'Nominal': '150X_mcRun3_2026_realistic_v5',
     'LowPU':   '160X_mcRun3_2026_lowPU_v3',
+    'QCDNoPU': '150X_mcRun3_2026_realistic_v5',
 }
 sample = options.sample
 if sample not in gt_map:
     raise RuntimeError("Unknown sample: " + sample + ", valid: " + ", ".join(sorted(gt_map.keys())))
 globalTag = options.globalTag if options.globalTag != '' else gt_map[sample]
+if globalTag.startswith('FILL'):
+    raise RuntimeError("Set the global tag for " + sample + " in gt_map or with globalTag=")
 
 OutputName = '_MC_2026_' + sample
 

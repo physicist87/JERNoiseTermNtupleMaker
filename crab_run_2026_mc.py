@@ -6,6 +6,9 @@
 #   SAMPLE=Flat    python3 crab_run_2026_mc.py
 #   SAMPLE=Nominal python3 crab_run_2026_mc.py
 #   SAMPLE=LowPU   python3 crab_run_2026_mc.py
+#   SAMPLE=QCDNoPU NFILES=300 python3 crab_run_2026_mc.py
+#
+# NFILES limits the number of input files (all files if unset)
 
 from CRABClient.UserUtilities import config
 from CRABAPI.RawCommand import crabCommand
@@ -26,13 +29,19 @@ datasets = {
     "Flat":    "/SingleNeutrino_E-10_gun/Run3Winter26Reco-FlatPU0to120_150X_mcRun3_2026_realistic_v5-v2/AODSIM",
     "Nominal": "/SingleNeutrino_E-10_gun/Run3Winter26Reco-150X_mcRun3_2026_realistic_v5-v2/AODSIM",
     "LowPU":   "/SingleNeutrino_E-10_gun/RunIII2026LowPUSummer26DR-DRLowPU_160X_mcRun3_2026_lowPU_v3-v2/AODSIM",
+    "QCDNoPU": "/QCD_Bin-PT-15to7000_Par-PT-flat2022_TuneCP5_13p6TeV_pythia8/Run3Winter26Reco-NoPU_150X_mcRun3_2026_realistic_v5-v2/AODSIM",
 }
 
 if sample not in datasets:
     print("[ERROR] Unknown sample: " + sample + ", valid: " + ", ".join(sorted(datasets.keys())))
     sys.exit(1)
 
-request_name = "PUPPINoiseStudy_SingleNu_2026_" + sample + "_" + submission_version
+if datasets[sample].startswith("FILL"):
+    print("[ERROR] Set the dataset for " + sample + " from DAS first")
+    sys.exit(1)
+
+prefix = "PUPPINoiseStudy_QCD_2026_" if sample.startswith("QCD") else "PUPPINoiseStudy_SingleNu_2026_"
+request_name = prefix + sample + "_" + submission_version
 
 # Must match run_aod_2026_mc.py output name
 output_file = "Offset_MC_2026_" + sample + ".root"
@@ -53,6 +62,8 @@ config.Data.inputDataset = datasets[sample]
 config.Data.inputDBS     = "global"
 config.Data.splitting    = "FileBased"
 config.Data.unitsPerJob  = 1
+if os.environ.get("NFILES"):
+    config.Data.totalUnits = int(os.environ["NFILES"])
 config.Data.publication  = False
 config.Data.outputDatasetTag = request_name
 
