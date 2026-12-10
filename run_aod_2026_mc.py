@@ -4,7 +4,9 @@
 #   Flat    Run3Winter26Reco FlatPU0to120, main MC, reweighted to 2026BD mu
 #   Nominal Run3Winter26Reco nominal PU, closure with Winter26 QCD
 #   LowPU   RunIII2026LowPUSummer26DR, compared with 2026C
-#   QCDNoPU Run3Winter26Reco QCD PT-15to7000 flat NoPU, jet library for the PUPPI jet injection study
+#   QCDNoPU    Run3Winter26Reco QCD PT-15to7000 flat NoPU, jet library for the PUPPI jet injection study
+#   QCDLowPU   RunIII2026LowPUSummer26DR QCD flat, low-PU injection closure
+#   QCDFlatPU  Run3Winter26Reco QCD flat FlatPU0to120, high-PU injection closure
 #
 # Local test:
 #   cmsRun run_aod_2026_mc.py sample=Flat maxEvents=10 inputFiles=file:test.root
@@ -18,7 +20,7 @@ from FWCore.ParameterSet.VarParsing import VarParsing
 options = VarParsing('analysis')
 options.register('sample', 'Flat',
     VarParsing.multiplicity.singleton, VarParsing.varType.string,
-    'MC sample: Flat, Nominal, LowPU, QCDNoPU')
+    'MC sample: Flat, Nominal, LowPU, QCDNoPU, QCDLowPU, QCDFlatPU')
 options.register('globalTag', '',
     VarParsing.multiplicity.singleton, VarParsing.varType.string,
     'Override the MC global tag, empty means the GT from the dataset name')
@@ -41,7 +43,9 @@ gt_map = {
     'Flat':    '150X_mcRun3_2026_realistic_v5',
     'Nominal': '150X_mcRun3_2026_realistic_v5',
     'LowPU':   '160X_mcRun3_2026_lowPU_v3',
-    'QCDNoPU': '150X_mcRun3_2026_realistic_v5',
+    'QCDNoPU':   '150X_mcRun3_2026_realistic_v5',
+    'QCDLowPU':  '160X_mcRun3_2026_lowPU_v3',
+    'QCDFlatPU': '150X_mcRun3_2026_realistic_v5',
 }
 sample = options.sample
 if sample not in gt_map:
