@@ -1651,6 +1651,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
     float pjec = -1.;
     if (doL1L2L3Res_) {
       jetCorrectorsL23_puppi->setJetEta( pjet.eta() );
+      jetCorrectorsL23_puppi->setJetPhi( pjet.phi() );
       jetCorrectorsL23_puppi->setJetPt( pjet.pt() );
       jetCorrectorsL23_puppi->setJetA( pjet.jetArea() );
       jetCorrectorsL23_puppi->setRho( rho );
@@ -1679,6 +1680,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
       
        l2l3jec_ = -999; 
        jetCorrectorsL23->setJetEta( v_rc1jet_eta.at(ijet) );
+       jetCorrectorsL23->setJetPhi( v_rc1jet_phi.at(ijet) );
        //jetCorrectorsL23->setJetPt( v_rc1jet_pt.at(ijet) );
        jetCorrectorsL23->setJetPt( 15.0 ); // To avoid wrong JEC with low energy region... //
        jetCorrectorsL23->setJetA( jetArea_ );
@@ -1687,6 +1689,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc1jet_cor.push_back(l2l3jec_); 
        
        jetCorrectorsAll->setJetEta( v_rc1jet_eta.at(ijet) );
+       jetCorrectorsAll->setJetPhi( v_rc1jet_phi.at(ijet) );
        //jetCorrectorsAll->setJetPt( v_rc1jet_pt.at(ijet) );
        jetCorrectorsAll->setJetPt( 15.0 );
        jetCorrectorsAll->setJetA( jetArea_ );
@@ -1694,6 +1697,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc1jet_corAll.push_back(jetCorrectorsAll->getCorrection());
        
        jetCorrectorsAllRC->setJetEta( v_rc1jet_eta.at(ijet) );
+       jetCorrectorsAllRC->setJetPhi( v_rc1jet_phi.at(ijet) );
        //jetCorrectorsAllRC->setJetPt( v_rc1jet_pt.at(ijet) );
        jetCorrectorsAllRC->setJetPt( 15.0 );
        jetCorrectorsAllRC->setJetA( jetArea_ );
@@ -1701,6 +1705,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc1jet_corAllRC.push_back(jetCorrectorsAllRC->getCorrection());
        
        jetCorrectorsAllNega->setJetEta( v_rc1jet_eta.at(ijet) );
+       jetCorrectorsAllNega->setJetPhi( v_rc1jet_phi.at(ijet) );
        //jetCorrectorsAllNega->setJetPt( v_rc1jet_pt.at(ijet) );
        jetCorrectorsAllNega->setJetPt( 15.0 );
        jetCorrectorsAllNega->setJetA( jetArea_ );
@@ -1708,6 +1713,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc1jet_corAllNega.push_back(jetCorrectorsAllNega->getCorrection());
        
        jetCorrectorsAllRCNega->setJetEta( v_rc1jet_eta.at(ijet) );
+       jetCorrectorsAllRCNega->setJetPhi( v_rc1jet_phi.at(ijet) );
        //jetCorrectorsAllRCNega->setJetPt( v_rc1jet_pt.at(ijet) );
        jetCorrectorsAllRCNega->setJetPt( 15.0 );
        jetCorrectorsAllRCNega->setJetA( jetArea_ );
@@ -1715,6 +1721,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc1jet_corAllRCNega.push_back(jetCorrectorsAllRCNega->getCorrection());
  
        jetCorrectorsL1RC->setJetEta( v_rc1jet_eta.at(ijet) );
+       jetCorrectorsL1RC->setJetPhi( v_rc1jet_phi.at(ijet) );
        jetCorrectorsL1RC->setJetPt( l2l3jec_*v_rc1jet_pt.at(ijet) );
        //jetCorrectorsL1RC->setJetPt( 15.0 );
        jetCorrectorsL1RC->setJetA( jetArea_ );
@@ -1722,6 +1729,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc1jet_corL1RC.push_back(jetCorrectorsL1RC->getCorrection()); 
  
        jetCorrectorsL1RCNega->setJetEta( v_rc1jet_eta.at(ijet) );
+       jetCorrectorsL1RCNega->setJetPhi( v_rc1jet_phi.at(ijet) );
        jetCorrectorsL1RCNega->setJetPt( l2l3jec_*v_rc1jet_pt.at(ijet) );
        //jetCorrectorsL1RC->setJetPt( 15.0 );
        jetCorrectorsL1RCNega->setJetA( jetArea_ );
@@ -1729,6 +1737,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc1jet_corL1RCNega.push_back(jetCorrectorsL1RCNega->getCorrection());       
 
        jetCorrectorsL1->setJetEta( v_rc1jet_eta.at(ijet) );
+       jetCorrectorsL1->setJetPhi( v_rc1jet_phi.at(ijet) );
        //jetCorrectorsL1->setJetPt( jetCorrectorsL23->getCorrection()*v_rc1jet_pt.at(ijet) );
        //cout << "l2l3jec_*v_rc1jet_pt.at(ijet) : " << l2l3jec_*v_rc1jet_pt.at(ijet) << endl;
        jetCorrectorsL1->setJetPt( l2l3jec_*v_rc1jet_pt.at(ijet) );
@@ -1738,6 +1747,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc1jet_corL1.push_back(jetCorrectorsL1->getCorrection()); 
  
        jetCorrectorsL1Nega->setJetEta( v_rc1jet_eta.at(ijet) );
+       jetCorrectorsL1Nega->setJetPhi( v_rc1jet_phi.at(ijet) );
        //jetCorrectorsL1->setJetPt( jetCorrectorsL23->getCorrection()*v_rc1jet_pt.at(ijet) );
        //cout << "l2l3jec_*v_rc1jet_pt.at(ijet) : " << l2l3jec_*v_rc1jet_pt.at(ijet) << endl;
        jetCorrectorsL1Nega->setJetPt( l2l3jec_*v_rc1jet_pt.at(ijet) );
@@ -1748,6 +1758,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
       
        
        JecUncert->setJetEta(v_rc1jet_eta.at(ijet));
+       JecUncert->setJetPhi( v_rc1jet_phi.at(ijet) );
        ////JecUncert->setJetPt(v_rc1jet_pt.at(ijet));
        JecUncert->setJetPt(15.0);
        v_rc1jet_coruncUp.push_back(1*JecUncert->getUncertainty(true)); 
@@ -1775,6 +1786,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
 
        l2l3jec_ =-999; 
        jetCorrectorsL23->setJetEta( v_rc2jet_eta.at(ijet) );
+       jetCorrectorsL23->setJetPhi( v_rc2jet_phi.at(ijet) );
        //jetCorrectorsL23->setJetPt( v_rc2jet_pt.at(ijet) );
        jetCorrectorsL23->setJetPt( 15.0 );
        jetCorrectorsL23->setJetA( jetArea_ );
@@ -1783,6 +1795,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc2jet_cor.push_back(l2l3jec_); 
        
        jetCorrectorsAll->setJetEta( v_rc2jet_eta.at(ijet) );
+       jetCorrectorsAll->setJetPhi( v_rc2jet_phi.at(ijet) );
        //jetCorrectorsAll->setJetPt( v_rc2jet_pt.at(ijet) );
        jetCorrectorsAll->setJetPt( 15.0 );
        jetCorrectorsAll->setJetA( jetArea_ );
@@ -1790,6 +1803,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc2jet_corAll.push_back(jetCorrectorsAll->getCorrection());
        
        jetCorrectorsAllRC->setJetEta( v_rc2jet_eta.at(ijet) );
+       jetCorrectorsAllRC->setJetPhi( v_rc2jet_phi.at(ijet) );
        //jetCorrectorsAllRC->setJetPt( v_rc2jet_pt.at(ijet) );
        jetCorrectorsAllRC->setJetPt( 15.0 );
        jetCorrectorsAllRC->setJetA( jetArea_ );
@@ -1797,6 +1811,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc2jet_corAllRC.push_back(jetCorrectorsAllRC->getCorrection()); 
        
        jetCorrectorsAllNega->setJetEta( v_rc2jet_eta.at(ijet) );
+       jetCorrectorsAllNega->setJetPhi( v_rc2jet_phi.at(ijet) );
        //jetCorrectorsAllNega->setJetPt( v_rc2jet_pt.at(ijet) );
        jetCorrectorsAllNega->setJetPt( 15.0 );
        jetCorrectorsAllNega->setJetA( jetArea_ );
@@ -1804,6 +1819,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc2jet_corAllNega.push_back(jetCorrectorsAllNega->getCorrection()); 
        
        jetCorrectorsAllRCNega->setJetEta( v_rc2jet_eta.at(ijet) );
+       jetCorrectorsAllRCNega->setJetPhi( v_rc2jet_phi.at(ijet) );
        //jetCorrectorsAllRCNega->setJetPt( v_rc2jet_pt.at(ijet) );
        jetCorrectorsAllRCNega->setJetPt( 15.0 );
        jetCorrectorsAllRCNega->setJetA( jetArea_ );
@@ -1811,6 +1827,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc2jet_corAllRCNega.push_back(jetCorrectorsAllRCNega->getCorrection()); 
  
        jetCorrectorsL1RC->setJetEta( v_rc2jet_eta.at(ijet) );
+       jetCorrectorsL1RC->setJetPhi( v_rc2jet_phi.at(ijet) );
        jetCorrectorsL1RC->setJetPt( l2l3jec_*v_rc2jet_pt.at(ijet) );
        //jetCorrectorsL1RC->setJetPt( 15.0 );
        jetCorrectorsL1RC->setJetA( jetArea_ );
@@ -1818,6 +1835,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc2jet_corL1RC.push_back(jetCorrectorsL1RC->getCorrection());
 
        jetCorrectorsL1RCNega->setJetEta( v_rc2jet_eta.at(ijet) );
+       jetCorrectorsL1RCNega->setJetPhi( v_rc2jet_phi.at(ijet) );
        jetCorrectorsL1RCNega->setJetPt( l2l3jec_*v_rc2jet_pt.at(ijet) );
        //jetCorrectorsL1RC->setJetPt( 15.0 );
        jetCorrectorsL1RCNega->setJetA( jetArea_ );
@@ -1826,6 +1844,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
 
        
        jetCorrectorsL1->setJetEta( v_rc2jet_eta.at(ijet) );
+       jetCorrectorsL1->setJetPhi( v_rc2jet_phi.at(ijet) );
        jetCorrectorsL1->setJetPt( l2l3jec_*v_rc2jet_pt.at(ijet) );
        //jetCorrectorsL1->setJetPt( 15.0 );
        jetCorrectorsL1->setJetA( jetArea_ );
@@ -1833,6 +1852,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc2jet_corL1.push_back(jetCorrectorsL1->getCorrection()); 
  
        jetCorrectorsL1Nega->setJetEta( v_rc2jet_eta.at(ijet) );
+       jetCorrectorsL1Nega->setJetPhi( v_rc2jet_phi.at(ijet) );
        //jetCorrectorsL1->setJetPt( jetCorrectorsL23->getCorrection()*v_rc2jet_pt.at(ijet) );
        //cout << "l2l3jec_*v_rc2jet_pt.at(ijet) : " << l2l3jec_*v_rc2jet_pt.at(ijet) << endl;
        jetCorrectorsL1Nega->setJetPt( l2l3jec_*v_rc2jet_pt.at(ijet) );
@@ -1842,6 +1862,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
        v_rc2jet_corL1Nega.push_back(jetCorrectorsL1Nega->getCorrection()); 
                   
        JecUncert->setJetEta(v_rc2jet_eta.at(ijet));
+       JecUncert->setJetPhi( v_rc2jet_phi.at(ijet) );
        ////JecUncert->setJetPt(v_rc2jet_pt.at(ijet));
        JecUncert->setJetPt(15.0);
        v_rc2jet_coruncUp.push_back(1*JecUncert->getUncertainty(true));
@@ -1876,6 +1897,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
       // RC1
       l2l3jec_puppi_ = -999;
       jetCorrectorsL23_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      jetCorrectorsL23_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       jetCorrectorsL23_puppi->setJetPt( 15.0 );
       jetCorrectorsL23_puppi->setJetA( jetArea_ );
       jetCorrectorsL23_puppi->setRho( rho );
@@ -1883,54 +1905,63 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
       v_rc1jet_puppi_cor.push_back(l2l3jec_puppi_);
 
       jetCorrectorsAll_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      jetCorrectorsAll_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       jetCorrectorsAll_puppi->setJetPt( 15.0 );
       jetCorrectorsAll_puppi->setJetA( jetArea_ );
       jetCorrectorsAll_puppi->setRho( rho );
       v_rc1jet_puppi_corAll.push_back(jetCorrectorsAll_puppi->getCorrection());
 
       jetCorrectorsAllRC_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      jetCorrectorsAllRC_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       jetCorrectorsAllRC_puppi->setJetPt( 15.0 );
       jetCorrectorsAllRC_puppi->setJetA( jetArea_ );
       jetCorrectorsAllRC_puppi->setRho( rho );
       v_rc1jet_puppi_corAllRC.push_back(jetCorrectorsAllRC_puppi->getCorrection());
 
       jetCorrectorsAllNega_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      jetCorrectorsAllNega_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       jetCorrectorsAllNega_puppi->setJetPt( 15.0 );
       jetCorrectorsAllNega_puppi->setJetA( jetArea_ );
       jetCorrectorsAllNega_puppi->setRho( rho );
       v_rc1jet_puppi_corAllNega.push_back(jetCorrectorsAllNega_puppi->getCorrection());
 
       jetCorrectorsAllRCNega_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      jetCorrectorsAllRCNega_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       jetCorrectorsAllRCNega_puppi->setJetPt( 15.0 );
       jetCorrectorsAllRCNega_puppi->setJetA( jetArea_ );
       jetCorrectorsAllRCNega_puppi->setRho( rho );
       v_rc1jet_puppi_corAllRCNega.push_back(jetCorrectorsAllRCNega_puppi->getCorrection());
 
       jetCorrectorsL1RC_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      jetCorrectorsL1RC_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       jetCorrectorsL1RC_puppi->setJetPt( l2l3jec_puppi_ * v_rc1jet_puppi_pt.at(ijet) );
       jetCorrectorsL1RC_puppi->setJetA( jetArea_ );
       jetCorrectorsL1RC_puppi->setRho( rho );
       v_rc1jet_puppi_corL1RC.push_back(jetCorrectorsL1RC_puppi->getCorrection());
 
       jetCorrectorsL1RCNega_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      jetCorrectorsL1RCNega_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       jetCorrectorsL1RCNega_puppi->setJetPt( l2l3jec_puppi_ * v_rc1jet_puppi_pt.at(ijet) );
       jetCorrectorsL1RCNega_puppi->setJetA( jetArea_ );
       jetCorrectorsL1RCNega_puppi->setRho( rho );
       v_rc1jet_puppi_corL1RCNega.push_back(jetCorrectorsL1RCNega_puppi->getCorrection());
 
       jetCorrectorsL1_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      jetCorrectorsL1_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       jetCorrectorsL1_puppi->setJetPt( l2l3jec_puppi_ * v_rc1jet_puppi_pt.at(ijet) );
       jetCorrectorsL1_puppi->setJetA( jetArea_ );
       jetCorrectorsL1_puppi->setRho( rho );
       v_rc1jet_puppi_corL1.push_back(jetCorrectorsL1_puppi->getCorrection());
 
       jetCorrectorsL1Nega_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      jetCorrectorsL1Nega_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       jetCorrectorsL1Nega_puppi->setJetPt( l2l3jec_puppi_ * v_rc1jet_puppi_pt.at(ijet) );
       jetCorrectorsL1Nega_puppi->setJetA( jetArea_ );
       jetCorrectorsL1Nega_puppi->setRho( rho );
       v_rc1jet_puppi_corL1Nega.push_back(jetCorrectorsL1Nega_puppi->getCorrection());
 
       JecUncert_puppi->setJetEta( v_rc1jet_puppi_eta.at(ijet) );
+      JecUncert_puppi->setJetPhi( v_rc1jet_puppi_phi.at(ijet) );
       JecUncert_puppi->setJetPt( 15.0 );
       v_rc1jet_puppi_coruncUp.push_back(  1 * JecUncert_puppi->getUncertainty(true));
       v_rc1jet_puppi_coruncDown.push_back(-1 * JecUncert_puppi->getUncertainty(true));
@@ -1938,6 +1969,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
       // RC2
       l2l3jec_puppi_ = -999;
       jetCorrectorsL23_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      jetCorrectorsL23_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       jetCorrectorsL23_puppi->setJetPt( 15.0 );
       jetCorrectorsL23_puppi->setJetA( jetArea_ );
       jetCorrectorsL23_puppi->setRho( rho );
@@ -1945,54 +1977,63 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
       v_rc2jet_puppi_cor.push_back(l2l3jec_puppi_);
 
       jetCorrectorsAll_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      jetCorrectorsAll_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       jetCorrectorsAll_puppi->setJetPt( 15.0 );
       jetCorrectorsAll_puppi->setJetA( jetArea_ );
       jetCorrectorsAll_puppi->setRho( rho );
       v_rc2jet_puppi_corAll.push_back(jetCorrectorsAll_puppi->getCorrection());
 
       jetCorrectorsAllRC_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      jetCorrectorsAllRC_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       jetCorrectorsAllRC_puppi->setJetPt( 15.0 );
       jetCorrectorsAllRC_puppi->setJetA( jetArea_ );
       jetCorrectorsAllRC_puppi->setRho( rho );
       v_rc2jet_puppi_corAllRC.push_back(jetCorrectorsAllRC_puppi->getCorrection());
 
       jetCorrectorsAllNega_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      jetCorrectorsAllNega_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       jetCorrectorsAllNega_puppi->setJetPt( 15.0 );
       jetCorrectorsAllNega_puppi->setJetA( jetArea_ );
       jetCorrectorsAllNega_puppi->setRho( rho );
       v_rc2jet_puppi_corAllNega.push_back(jetCorrectorsAllNega_puppi->getCorrection());
 
       jetCorrectorsAllRCNega_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      jetCorrectorsAllRCNega_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       jetCorrectorsAllRCNega_puppi->setJetPt( 15.0 );
       jetCorrectorsAllRCNega_puppi->setJetA( jetArea_ );
       jetCorrectorsAllRCNega_puppi->setRho( rho );
       v_rc2jet_puppi_corAllRCNega.push_back(jetCorrectorsAllRCNega_puppi->getCorrection());
 
       jetCorrectorsL1RC_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      jetCorrectorsL1RC_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       jetCorrectorsL1RC_puppi->setJetPt( l2l3jec_puppi_ * v_rc2jet_puppi_pt.at(ijet) );
       jetCorrectorsL1RC_puppi->setJetA( jetArea_ );
       jetCorrectorsL1RC_puppi->setRho( rho );
       v_rc2jet_puppi_corL1RC.push_back(jetCorrectorsL1RC_puppi->getCorrection());
 
       jetCorrectorsL1RCNega_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      jetCorrectorsL1RCNega_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       jetCorrectorsL1RCNega_puppi->setJetPt( l2l3jec_puppi_ * v_rc2jet_puppi_pt.at(ijet) );
       jetCorrectorsL1RCNega_puppi->setJetA( jetArea_ );
       jetCorrectorsL1RCNega_puppi->setRho( rho );
       v_rc2jet_puppi_corL1RCNega.push_back(jetCorrectorsL1RCNega_puppi->getCorrection());
 
       jetCorrectorsL1_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      jetCorrectorsL1_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       jetCorrectorsL1_puppi->setJetPt( l2l3jec_puppi_ * v_rc2jet_puppi_pt.at(ijet) );
       jetCorrectorsL1_puppi->setJetA( jetArea_ );
       jetCorrectorsL1_puppi->setRho( rho );
       v_rc2jet_puppi_corL1.push_back(jetCorrectorsL1_puppi->getCorrection());
 
       jetCorrectorsL1Nega_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      jetCorrectorsL1Nega_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       jetCorrectorsL1Nega_puppi->setJetPt( l2l3jec_puppi_ * v_rc2jet_puppi_pt.at(ijet) );
       jetCorrectorsL1Nega_puppi->setJetA( jetArea_ );
       jetCorrectorsL1Nega_puppi->setRho( rho );
       v_rc2jet_puppi_corL1Nega.push_back(jetCorrectorsL1Nega_puppi->getCorrection());
 
       JecUncert_puppi->setJetEta( v_rc2jet_puppi_eta.at(ijet) );
+      JecUncert_puppi->setJetPhi( v_rc2jet_puppi_phi.at(ijet) );
       JecUncert_puppi->setJetPt( 15.0 );
       v_rc2jet_puppi_coruncUp.push_back(  1 * JecUncert_puppi->getUncertainty(true));
       v_rc2jet_puppi_coruncDown.push_back(-1 * JecUncert_puppi->getUncertainty(true));
