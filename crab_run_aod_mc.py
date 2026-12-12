@@ -12,7 +12,7 @@ config = config()
 # ==============================================================================
 
 # Submission version tag -- increment when resubmitting
-submission_version = "v1"
+submission_version = "v2"
 
 # ==============================================================================
 # General

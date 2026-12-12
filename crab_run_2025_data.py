@@ -22,7 +22,7 @@ config = config()
 # ==============================================================================
 
 # Submission version tag -- increment when resubmitting, e.g. "v1", "v2"
-submission_version = "v2"
+submission_version = "v3"
 
 # One job per python process.
 # Set from shell:
