@@ -27,6 +27,7 @@
 #include "FWCore/Framework/interface/LuminosityBlock.h"
 #include "FWCore/ParameterSet/interface/ParameterSet.h"
 #include "DataFormats/TrackReco/interface/Track.h"
+#include "DataFormats/GsfTrackReco/interface/GsfTrack.h"
 #include "DataFormats/VertexReco/interface/Vertex.h"
 
 // --- Changed for AOD Migration ---
@@ -317,8 +318,12 @@ class OffsetTreeMaker : public edm::one::EDAnalyzer<edm::one::SharedResources, e
     vector<bool> pf_fromPVs;
     // Index of the vertex whose track list holds the charged PF track (-1 if none or neutral)
     vector<int> pf_vtxIdx;
-    // Track dz with respect to vertex 0 for charged PF candidates (-999 for neutral or no track)
+    // Track dz with respect to vertex 0 for charged PF candidates, GSF track if no KF track (-999 for neutral or no track)
     vector<float> pf_dzPV0;
+    // PUPPI vertex association (all vertices, no quality cut): first vertex with trackWeight > 0 (-1 if none)
+    vector<int> pf_puppiVtxIdx;
+    // For charged candidates without such a vertex: vertex closest in |dz| (-1 otherwise)
+    vector<int> pf_closestVtxIdx;
     vector<float> pf_pt, pf_eta, pf_phi, pf_et, pf_energy, pf_m, pf_puppiW;
     vector<int> particle_id, particle_charge;
     vector<float> particle_et, particle_pt, particle_eta, particle_phi;
@@ -495,6 +500,8 @@ void  OffsetTreeMaker::beginJob() {
     tree->Branch("pf_fromPVs", "std::vector<bool>",   &pf_fromPVs);
     tree->Branch("pf_vtxIdx", "std::vector<int>",   &pf_vtxIdx);
     tree->Branch("pf_dzPV0", "std::vector<float>", &pf_dzPV0);
+    tree->Branch("pf_puppiVtxIdx", "std::vector<int>", &pf_puppiVtxIdx);
+    tree->Branch("pf_closestVtxIdx", "std::vector<int>", &pf_closestVtxIdx);
     tree->Branch("pf_pt",   "std::vector<float>", &pf_pt);
     tree->Branch("pf_eta",  "std::vector<float>", &pf_eta);
     tree->Branch("pf_phi",  "std::vector<float>", &pf_phi);
@@ -997,6 +1004,7 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
 
   pf_type.clear(); pf_fromPV.clear(); pf_fromPVs.clear();
   pf_vtxIdx.clear(); pf_dzPV0.clear();
+  pf_puppiVtxIdx.clear(); pf_closestVtxIdx.clear();
   pf_pt.clear(); pf_eta.clear(); pf_phi.clear();
   pf_et.clear(); pf_energy.clear(); pf_m.clear(); pf_puppiW.clear();
   
@@ -1024,12 +1032,35 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
     bool attached = false;
     int vtxIdx_val = -1;
     float dzPV0_val = -999.;
+    int puppiVtxIdx_val = -1;
+    int closestVtxIdx_val = -1;
     
     if (i_pf->charge() != 0) {
       // For Charged Particles: Traditional Track-to-Vertex matching
       reco::TrackRef pftrack = i_pf->trackRef();
-      if (pftrack.isNonnull() && !primaryVertices->empty())
-        dzPV0_val = pftrack->dz( primaryVertices->at(0).position() );
+      reco::GsfTrackRef gsftrack = i_pf->gsfTrackRef();
+      if (!primaryVertices->empty()) {
+        if (pftrack.isNonnull()) dzPV0_val = pftrack->dz( primaryVertices->at(0).position() );
+        else if (gsftrack.isNonnull()) dzPV0_val = gsftrack->dz( primaryVertices->at(0).position() );
+      }
+
+      // Same association as PuppiProducer for reco::PFCandidate input
+      float minDz = 9999.;
+      for (size_t iv = 0; iv != primaryVertices->size(); ++iv) {
+        const reco::Vertex &vtx = primaryVertices->at(iv);
+        if (pftrack.isNonnull() && vtx.trackWeight(pftrack) > 0) {
+          puppiVtxIdx_val = static_cast<int>(iv);
+          break;
+        }
+        float dz = 99999.;
+        if (pftrack.isNonnull()) dz = pftrack->dz( vtx.position() );
+        else if (gsftrack.isNonnull()) dz = gsftrack->dz( vtx.position() );
+        if (std::abs(dz) < minDz) {
+          minDz = std::abs(dz);
+          closestVtxIdx_val = static_cast<int>(iv);
+        }
+      }
+      if (puppiVtxIdx_val >= 0) closestVtxIdx_val = -1;
       
       vector<reco::Vertex>::const_iterator i_pv, endpv = primaryVertices->end();
       for (i_pv = primaryVertices->begin(); i_pv != endpv && !attached; ++i_pv) {
@@ -1079,6 +1110,8 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
       pf_fromPV.push_back( fromPV_val );
       pf_vtxIdx.push_back( vtxIdx_val );
       pf_dzPV0.push_back( dzPV0_val );
+      pf_puppiVtxIdx.push_back( puppiVtxIdx_val );
+      pf_closestVtxIdx.push_back( closestVtxIdx_val );
       pf_pt.push_back( i_pf->pt() );
       pf_eta.push_back( i_pf->eta() );
       pf_phi.push_back( i_pf->phi() );
