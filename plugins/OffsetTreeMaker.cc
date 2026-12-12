@@ -819,14 +819,13 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
     // (Run2017 reweight tables removed)
     muWeight = 1;
 
-    // Skip events where pileup info is unavailable
-    // (run/lumi not found in pileup txt file)
+    // Keep events whose run/lumi is missing in the pileup txt file; mu = -1 marks them
     if (mu == 0) {
       if (isDebug_) {
         std::cerr << "[PU] run=" << run << " lumi=" << lumi
-                  << " not found in pileup file, skipping event" << std::endl;
+                  << " not found in pileup file, mu set to -1" << std::endl;
       }
-      return;
+      mu = -1;
     }
   }
 //------------ Primary Vertices ------------//
