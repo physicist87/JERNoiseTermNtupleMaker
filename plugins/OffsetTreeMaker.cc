@@ -792,9 +792,10 @@ void OffsetTreeMaker::analyze(const edm::Event& iEvent, const edm::EventSetup& i
       mu = pileups->at(1).getTrueNumInteractions();
     }
 
-    // Store per-BX pileup info (from v2)
+    // Store per-BX pileup info (from v2); NoPU samples may have no PileupSummaryInfo
     int j = 0;
     std::vector<PileupSummaryInfo>::const_iterator pileupinfo;
+    if (pileups.isValid())
     for (pileupinfo = pileups->begin(); pileupinfo != pileups->end(); ++pileupinfo) {
       if (j < 3) mua[j] = pileupinfo->getPU_NumInteractions();
       // Store PU vertex z-positions for in-time BX only
